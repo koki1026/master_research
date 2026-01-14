@@ -1,0 +1,77 @@
+\chapter{データ取得実験}\chaplab{data_acquisition}
+
+\section{実環境データ取得（伊自良湖）}
+\label{sec:field_experiment}
+
+\subsection{実験条件}
+伊自良湖における実環境データ取得実験の条件を表\ref{tab:field_conditions}に示す．
+% 実験条件の表を作成
+
+\begin{table}[tb]
+	\centering
+	\caption{実環境データ取得実験の条件}
+	\label{tab:field_conditions}
+	\begin{tabular}{l|l}
+		\hline
+		実験場所 & 伊自良湖 \\
+		実験日時 & YYYY年MM月DD日 \\
+		水深 & XX--YY m \\
+		気温 & XX \textdegree C \\
+		水温 & XX \textdegree C \\
+		風速 & XX m/s \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsection{航行時間・取得枚数}
+% 実験の航行時間、取得したデータ枚数について記述
+
+\subsection{実環境における制約}
+実環境でのデータ取得には以下の制約が存在した．
+\begin{itemize}
+	\item 気象条件による実験可能日の制限
+	\item 湖底地形の不均一性
+	\item 水中浮遊物によるノイズ
+\end{itemize}
+
+
+\section{制御環境データ取得（プール）}
+\label{sec:controlled_experiment}
+
+\subsection{実験目的}
+制御環境での実験目的は以下の通りである．
+\begin{enumerate}
+	\item 船舶速度と画像歪みの関係解明
+	\item 加速度変化が検知性能に与える影響の評価
+	\item 再現性のあるデータ取得
+\end{enumerate}
+
+\subsection{マネキンによる人型物体設置}
+% プール内でのマネキン配置方法について記述
+
+\subsection{動作パラメータの付与}
+% 速度、加速度などのパラメータ制御について記述
+
+
+\section{データ取得の比較と特徴}
+\label{sec:data_comparison}
+
+実環境と制御環境で取得したデータの比較を表\ref{tab:data_comparison}に示す．
+
+\begin{table}[tb]
+	\centering
+	\caption{実環境データと制御環境データの比較}
+	\label{tab:data_comparison}
+	\begin{tabular}{l|c|c}
+		\hline
+		項目 & 実環境（伊自良湖） & 制御環境（プール） \\
+		\hline
+		取得枚数 & XXX枚 & YYY枚 \\
+		再現性 & 低 & 高 \\
+		環境ノイズ & 多 & 少 \\
+		データの役割 & 実用性評価 & 要因分析 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+% 両者の役割分担について記述

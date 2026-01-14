@@ -1,0 +1,76 @@
+\chapter{検知性能評価実験}\chaplab{evaluation}
+
+\section{実験設定}
+\label{sec:experimental_setup}
+
+\subsection{使用モデル}
+本実験では以下の3つのモデルを使用した．
+\begin{itemize}
+	\item YOLOv8n: 汎用物体検知モデル
+	\item SS-YOLO: サイドスキャンソナー専用モデル
+	\item DBNet: 深層学習ベースの検知モデル
+\end{itemize}
+
+\subsection{学習条件}
+各モデルの学習条件を表\ref{tab:training_conditions}に示す．
+
+\begin{table}[tb]
+	\centering
+	\caption{学習条件}
+	\label{tab:training_conditions}
+	\begin{tabular}{l|c}
+		\hline
+		パラメータ & 値 \\
+		\hline
+		バッチサイズ & XX \\
+		学習率 & X.XXX \\
+		エポック数 & XXX \\
+		Optimizer & Adam / SGD \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+\section{評価指標}
+\label{sec:evaluation_metrics}
+
+\subsection{mAP@0.5}
+% mAP@0.5の定義と計算方法について記述
+
+\subsection{Precision}
+% Precisionの定義について記述
+
+\subsection{Recall}
+Recallは水難者検知において特に重要な指標である．
+その理由は以下の通りである．
+\begin{itemize}
+	\item 見逃し（False Negative）が人命に直結する
+	\item 誤検知（False Positive）は人手で除外可能
+	\item 捜索範囲の絞り込みが主目的
+\end{itemize}
+
+
+\section{実験結果}
+\label{sec:experimental_results}
+
+\subsection{定量評価結果}
+各モデルの定量評価結果を表\ref{tab:quantitative_results}に示す．
+
+\begin{table}[tb]
+	\centering
+	\caption{各モデルの定量評価結果}
+	\label{tab:quantitative_results}
+	\begin{tabular}{l|c|c|c}
+		\hline
+		モデル & mAP@0.5 & Precision & Recall \\
+		\hline
+		YOLOv8n & X.XXX & X.XXX & X.XXX \\
+		SS-YOLO & X.XXX & X.XXX & X.XXX \\
+		DBNet & X.XXX & X.XXX & X.XXX \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsection{モデル間比較}
+% 各モデルの特徴と性能差について考察
+% 図による比較（混同行列、PR曲線など）

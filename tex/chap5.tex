@@ -1,0 +1,70 @@
+\chapter{データセット構築手法}\chaplab{dataset}
+
+\section{ソナーデータの画像化処理}
+\label{sec:image_processing}
+
+\subsection{連続ソナーデータの分割}
+% 連続的に取得されるソナーデータの分割方法について記述
+
+\subsection{画像サイズ設計}
+% 深層学習モデルへの入力に適した画像サイズの設計について記述
+
+
+\section{アノテーション方針}
+\label{sec:annotation_policy}
+
+\subsection{人型物体の定義}
+本研究では，以下の基準で人型物体を定義した．
+\begin{itemize}
+	\item 頭部と胴体が識別可能
+	\item 人間の体型に類似した形状
+	\item 水底に位置する物体
+\end{itemize}
+
+\subsection{曖昧例・難例の扱い}
+% アノテーションが困難なケースの扱いについて記述
+% 複数のアノテータによる合意形成プロセスなど
+
+
+\section{データセット構成}
+\label{sec:dataset_composition}
+
+\subsection{クラス構成}
+構築したデータセットのクラス構成を表\ref{tab:class_composition}に示す．
+
+\begin{table}[tb]
+	\centering
+	\caption{データセットのクラス構成}
+	\label{tab:class_composition}
+	\begin{tabular}{l|c|l}
+		\hline
+		クラス名 & サンプル数 & 説明 \\
+		\hline
+		人型物体 & XXX & マネキン、人体を模した物体 \\
+		その他の物体 & YYY & 岩、沈木など \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsection{学習・検証・評価分割}
+データセットの分割方法を表\ref{tab:data_split}に示す．
+
+\begin{table}[tb]
+	\centering
+	\caption{データセットの分割}
+	\label{tab:data_split}
+	\begin{tabular}{l|c|c}
+		\hline
+		分割 & サンプル数 & 割合 \\
+		\hline
+		学習用 & XXX & XX\% \\
+		検証用 & YYY & YY\% \\
+		評価用 & ZZZ & ZZ\% \\
+		\hline
+		合計 & AAA & 100\% \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsection{YOLO形式への変換}
+% アノテーションデータをYOLO形式に変換する手法について記述
