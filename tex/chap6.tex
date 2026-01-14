@@ -3,29 +3,63 @@
 \section{実験設定}
 \label{sec:experimental_setup}
 
-\subsection{使用モデル}
-本実験では以下の3つのモデルを使用した．
+\subsection{使用データセット (SSSD)}
+本実験では，全モデルの評価において共通して\textbf{SSSD (Side-Scan Sonar Dataset) 再現版}を使用した．
+SSSDは，公開データセットSCTD (Sonar Common Target Detection) に，独自に取得したプール実験データ（マネキン等）を統合し，5倍のData Augmentation（回転，反転，明るさ調整等）を施したものである．
+クラス構成は以下の4クラスである．
 \begin{itemize}
-	\item YOLOv8n: 汎用物体検知モデル
-	\item SS-YOLO: サイドスキャンソナー専用モデル
-	\item DBNet: 深層学習ベースの検知モデル
+	\item Class 0: 航空機 (Aircraft)
+	\item Class 1: 船舶 (Ship)
+	\item Class 2: 人型物体 (Human) - SCTD由来
+	\item Class 3: 人型物体 (Custom) - プール実験由来
+\end{itemize}
+これにより，実環境データ不足を補いつつ，サイドスキャンソナー画像特有のテクスチャに対するロバスト性を評価する．
+
+\subsection{使用モデル}
+本実験では以下の3つのモデルを利用し，比較検証を行った．
+
+\subsubsection{YOLOv8n}
+YOLOv8nは，Ultralytics社が開発したYOLOシリーズの最新版（v8）の中で最も軽量なモデルである．
+汎用的な物体検知モデルとしてのベースライン性能を確認するために採用した．
+バックボーンにはCSPDarknet改良版が用いられており，高速かつ高精度な推論が可能である．
+
+\subsubsection{SS-YOLO (Side-Scan YOLO)}
+本研究で提案する手法である．YOLOv8nをベースとし，以下のサイドスキャンソナー特化の改良を加えている．
+\begin{itemize}
+	\item \textbf{FastC2f}: バックボーンを軽量化しつつ特徴抽出能力を維持．
+	\item \textbf{DetectSA}: 自己注意機構 (Self-Attention) をヘッドに導入し，ノイズの多いソナー画像から有効な特徴を強調．
 \end{itemize}
 
+\subsubsection{DBNet (Dual-Backbone Network)}
+DBNetは，Maら\cite{dbnet_paper}によって提案されたサイドスキャンソナー画像向けの軽量物体検知モデルである．
+本モデルの特徴は，「Dual-Backbone」構造にある．
+具体的には，\textbf{GhostNet}と\textbf{PP-LCNet}という2つの軽量バックボーンネットワークを並列に配置し，それぞれから抽出された特徴を融合することで，計算コストを抑えつつ多様な特徴表現を獲得する．
+また，推論時にはSAHI (Slicing Aided Hyper Inference) アルゴリズムを適用することで，高解像度画像（ウォーターフォール画像）に対しても小物体を見逃さずに検知することが可能である．
+本実験では，このDual-Backbone構造とアンカーベースの検出ヘッドを持つ実装を用いて比較を行う．
+
 \subsection{学習条件}
-各モデルの学習条件を表\ref{tab:training_conditions}に示す．
+各モデルは公平な比較のため，可能な限り同一の条件で学習を行った（表\ref{tab:training_conditions}）．
+GPUメモリ制約および高解像度入力を考慮し，バッチサイズは2に統一している．
 
 \begin{table}[tb]
 	\centering
-	\caption{学習条件}
+	\caption{学習条件詳細}
 	\label{tab:training_conditions}
 	\begin{tabular}{l|c}
 		\hline
-		パラメータ & 値 \\
+		パラメータ & 設定値 \\
 		\hline
-		バッチサイズ & XX \\
-		学習率 & X.XXX \\
-		エポック数 & XXX \\
-		Optimizer & Adam / SGD \\
+		フレームワーク & Ultralytics YOLOv8 \\
+		入力画像サイズ & $640 \times 640$ \\
+		バッチサイズ & 2 \\
+		エポック数 & 50 \\
+		Optimizer & SGD (Stochastic Gradient Descent) \\
+		初期学習率 ($lr0$) & 0.01 \\
+		最終学習率係数 ($lrf$) & 0.1 \\
+		モーメンタム & 0.937 \\
+		Weight Decay & 0.0005 \\
+		Warmup Epochs & 3.0 \\
+		Augmentation & Mosaic (1.0), Mixup (0.0), Erasing (0.4) \\
 		\hline
 	\end{tabular}
 \end{table}

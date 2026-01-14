@@ -34,34 +34,39 @@
 
 \begin{table}[tb]
 	\centering
-	\caption{データセットのクラス構成}
+	\caption{データセットのクラス構成（拡張前）}
 	\label{tab:class_composition}
 	\begin{tabular}{l|c|l}
 		\hline
 		クラス名 & サンプル数 & 説明 \\
 		\hline
-		人型物体 & XXX & マネキン、人体を模した物体 \\
-		その他の物体 & YYY & 岩、沈木など \\
+		人型物体 (Human) & 35 & SCTD (Human) \\
+		人型物体 (Custom) & 233 & プール実験データ（マネキン）\\
+		人型物体 (Ijira) & 56 & 実環境データ（マネキン・生データ）\\
+		航空機 (Aircraft) & 57 & SCTD (Aircraft) \\
+		船舶 (Ship) & 271 & SCTD (Ship) \\
+		\hline
+		合計 & 936 & （拡張前、推定） \\
 		\hline
 	\end{tabular}
 \end{table}
 
 \subsection{学習・検証・評価分割}
-データセットの分割方法を表\ref{tab:data_split}に示す．
+本研究では、データセットを学習用、検証用に分割した。
+SCTDおよびプールデータを統合し、さらにData Augmentation（5倍拡張）を施したデータセット（SSSD再現版）の分割は以下の通りである（SSYOLO再現実験）。
 
 \begin{table}[tb]
 	\centering
-	\caption{データセットの分割}
+	\caption{データセットの分割（SSSD再現版）}
 	\label{tab:data_split}
 	\begin{tabular}{l|c|c}
 		\hline
 		分割 & サンプル数 & 割合 \\
 		\hline
-		学習用 & XXX & XX\% \\
-		検証用 & YYY & YY\% \\
-		評価用 & ZZZ & ZZ\% \\
+		学習用 (Train) & 3540 & 100\% (検証用含む設定もあり) \\
+		検証用 (Val) & (Trainから分割) & - \\
 		\hline
-		合計 & AAA & 100\% \\
+		合計 & 3540 & 100\% \\
 		\hline
 	\end{tabular}
 \end{table}
